@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年金融基礎教育初階應用研習營</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 移除 details 預設三角箭頭 */
+        details::-webkit-details-marker {
+            display: none;
+        }
+        details summary {
+            list-style: none;
+        }
+
+        /* 霓虹橘黃色發光動畫 */
+        @keyframes rainbow-glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.85)) drop-shadow(0 0 20px rgba(249, 115, 22, 0.45)); 
+            }
+            25% { 
+                filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85)) drop-shadow(0 0 20px rgba(245, 158, 11, 0.45)); 
+            }
+            50% { 
+                filter: drop-shadow(0 0 8px rgba(234, 88, 12, 0.85)) drop-shadow(0 0 20px rgba(234, 88, 12, 0.45)); 
+            }
+            75% { 
+                filter: drop-shadow(0 0 8px rgba(251, 146, 60, 0.85)) drop-shadow(0 0 20px rgba(251, 146, 60, 0.45)); 
+            }
+        }
+
+        /* 抖動動畫 */
+        @keyframes jitter {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-1.5px, -1px) rotate(-1deg); }
+            20% { transform: translate(-1px, 1px) rotate(1deg); }
+            30% { transform: translate(1px, -1px) rotate(0.5deg); }
+            40% { transform: translate(-1px, -1px) rotate(-0.5deg); }
+            50% { transform: translate(1.5px, 1px) rotate(1deg); }
+            60% { transform: translate(-1px, -1.5px) rotate(-1deg); }
+            70% { transform: translate(1px, 1px) rotate(0deg); }
+            80% { transform: translate(-1.5px, 1px) rotate(0.5deg); }
+            90% { transform: translate(1px, -1px) rotate(-0.5deg); }
+        }
+
+        /* 吉祥物滑鼠懸停效果 */
+        .mascot-interactive {
+            transition: transform 0.2s ease-out;
+        }
+        .mascot-interactive:hover {
+            animation: rainbow-glow 4s linear infinite, jitter 0.15s linear infinite;
+            cursor: grab;
+        }
+        .mascot-interactive:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-orange-100 selection:text-orange-950">
+
+    <!-- 頁首 Header -->
+    <header class="pt-12 pb-6 px-4">
+        <div class="max-w-4xl mx-auto bg-white border border-slate-200/80 rounded-2xl p-6 md:p-10 text-center relative shadow-sm">
+            
+            <!-- 主辦單位標籤 -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-xs font-semibold tracking-wider mb-4 border border-slate-200">
+                <i class="fa-solid fa-building-columns text-slate-500"></i> 金融監督管理委員會
+            </div>
+
+            <div class="block text-xs text-orange-700 font-bold tracking-widest uppercase mb-2">
+                2026 Beginner-Application Financial Education Seminar
+            </div>
+            
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 mb-2">
+                金融基礎教育初階應用研習營 <span class="text-orange-600">課程大綱</span>
+            </h1>
+            
+            <h2 class="text-lg md:text-xl font-bold text-slate-700 mb-5">
+                《設計有感教學行動：體驗化設計的創新思維》
+            </h2>
+            
+            <div class="w-16 h-1 bg-orange-500 mx-auto mb-5 rounded-full"></div>
+            
+            <p class="text-xs md:text-sm text-slate-500 inline-flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-lg border border-slate-200/60">
+                <i class="fa-solid fa-user-tie text-slate-400"></i>
+                <span class="font-bold text-slate-700">講師：新北市立雙溪高級中學 邱俐瑜</span>
+            </p>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow max-w-4xl mx-auto px-4 py-6 w-full">
+        <!-- 核心內容卡片 -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-10 shadow-sm mb-12">
+
+            <!-- 標題說明區 -->
+            <div class="mb-8 border-b border-slate-100 pb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2.5">
+                        <i class="fa-solid fa-folder-open text-orange-600"></i>
+                        教學行動與設計大綱
+                    </h2>
+                    <p class="text-slate-400 text-xs mt-1.5">
+                        本階段著重於「大腦開機、建立框架、思維轉換」，提供清晰的體驗化設計模組。
+                    </p>
+                </div>
+                <!-- 展開/收合控制按鈕 -->
+                <button id="toggle-all-btn" class="text-xs font-semibold text-slate-600 hover:text-orange-600 border border-slate-200 hover:border-orange-200 px-3 py-1.5 bg-slate-50 rounded-lg transition-colors flex items-center justify-center gap-1.5 self-start sm:self-auto">
+                    <i class="fa-solid fa-minimize"></i>
+                    <span>全部收合</span>
+                </button>
+            </div>
+
+            <!-- 時間軸容器 -->
+            <div class="relative border-l border-slate-200 ml-3 md:ml-6 space-y-6 pb-4">
+                
+                <!-- 09:00~09:30 報到 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-[5.5px] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-300 ring-4 ring-white"></span>
+                    <div class="flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200/60 w-fit">
+                            <i class="fa-regular fa-clock mr-1.5"></i> 09:00 ~ 09:30
+                        </span>
+                        <h3 class="text-sm font-semibold text-slate-500">學員報到、領取課堂研習講義</h3>
+                    </div>
+                </div>
+
+                <!-- 09:30~12:00 理念導入與實作 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-1.5 top-2 z-10 flex h-3 w-3 items-center justify-center rounded-full bg-orange-500 ring-4 ring-white"></span>
+                    <details class="course-details border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm transition-all duration-200 hover:border-orange-300" open>
+                        <summary class="flex justify-between items-center font-semibold px-5 py-4 bg-slate-50/80 border-b border-slate-200/80 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[10px] text-orange-700 font-bold tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-lightbulb"></i> 09:30 ~ 12:00 · 課程核心
+                                </span>
+                                <span class="text-base text-slate-900 font-bold">體驗化設計的創新思維實務</span>
+                            </div>
+                            <span class="text-slate-400 text-xs ml-2"><i class="fa-solid fa-chevron-down transition-transform duration-200"></i></span>
+                        </summary>
+                        
+                        <div class="p-5 text-slate-600 space-y-5 text-sm leading-relaxed">
+
+                            <!-- 核心目標 -->
+                            <p class="text-orange-800 font-medium border-l-2 border-orange-500 pl-3 bg-orange-50/30 py-1.5 rounded-r">
+                                <i class="fa-solid fa-hashtag text-orange-400 mr-1 text-xs"></i> 課程目標：理解遊戲化學習與體驗化設計概念，提升教學創新能力
+                            </p>
+
+                            <!-- 階段 1 -->
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1.5 flex items-center gap-2">
+                                    <span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded text-xs">09:30-09:50</span>
+                                    <i class="fa-solid fa-ice-cream text-slate-400"></i> 破冰與痛點共鳴
+                                </h4>
+                                <p class="pl-2 border-l-2 border-slate-100 ml-1">
+                                    透過微體驗（如通膨情境或詐騙測驗）讓老師親自「踩坑」，點出知識「認知」與實際「行為」之間的鴻溝，建立對「有感教學設計」的迫切需求。
+                                </p>
+                            </div>
+
+                            <!-- 階段 2 -->
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1.5 flex items-center gap-2">
+                                    <span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded text-xs">09:50-10:25</span>
+                                    <i class="fa-solid fa-wand-magic-sparkles text-slate-400"></i> 核心心法導入
+                                </h4>
+                                <p class="pl-2 border-l-2 border-slate-100 ml-1 mb-2">
+                                    解析體驗學習圈（Kolb）與遊戲化設計的 3 個魔法元素：
+                                </p>
+                                <ul class="list-disc list-inside space-y-1 text-slate-600 pl-2 ml-1 border-l-2 border-slate-100">
+                                    <li><strong>情境 (Story)：</strong>將冰冷的數字變成生活挑戰。</li>
+                                    <li><strong>機制 (Mechanics)：</strong>創造選擇與限制（如：資源有限下的決策）。</li>
+                                    <li><strong>回饋 (Feedback)：</strong>立即看到決策的後果。</li>
+                                </ul>
+                            </div>
+
+                            <!-- 中場休息 -->
+                            <div class="flex items-center gap-3 text-xs text-slate-400 font-semibold bg-slate-50 p-2 rounded-lg justify-center border border-slate-100">
+                                <i class="fa-solid fa-mug-hot"></i> 10:25 - 10:35 中場休息 (Break)
+                            </div>
+
+                            <!-- 階段 3 -->
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1.5 flex items-center gap-2">
+                                    <span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded text-xs">10:35-11:15</span>
+                                    <i class="fa-solid fa-arrow-right-arrow-left text-slate-400"></i> 金融議題轉化工程
+                                </h4>
+                                <p class="pl-2 border-l-2 border-slate-100 ml-1">
+                                    案例拆解對比（Before 與 After），並提供教學現場好上手的<strong>「有感轉化畫布」</strong>三步驟：找出核心知識點 <i class="fa-solid fa-arrow-right-long text-orange-400 mx-1"></i> 連結生活痛點 <i class="fa-solid fa-arrow-right-long text-orange-400 mx-1"></i> 設計具體任務。
+                                </p>
+                            </div>
+
+                            <!-- 階段 4 -->
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 mt-2">
+                                <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                                    <span class="bg-white text-slate-600 border border-slate-200 px-2 py-0.5 rounded text-xs shadow-sm">11:15-11:50</span>
+                                    <i class="fa-solid fa-people-group text-slate-400"></i> 微型實作：金融知識拆解大挑戰
+                                </h4>
+                                <ul class="list-none space-y-1.5 text-slate-600 text-xs mt-2">
+                                    <li><i class="fa-solid fa-check text-orange-500 mr-1"></i> <strong>分組任務：</strong>各組選定一個常見金融名詞，使用轉化畫布，構思一個遊戲化情境與核心機制。</li>
+                                    <li><i class="fa-solid fa-check text-orange-500 mr-1"></i> <strong>快速發表：</strong>每組進行極短講點子分享，講師給予機制微調建議與正向回饋。</li>
+                                </ul>
+                            </div>
+
+                            <!-- 階段 5 -->
+                            <div class="pt-2">
+                                <h4 class="font-bold text-slate-800 mb-1.5 flex items-center gap-2">
+                                    <span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded text-xs">11:50-12:00</span>
+                                    <i class="fa-solid fa-flag-checkered text-slate-400"></i> 總結與賦能
+                                </h4>
+                                <p class="pl-2 border-l-2 border-orange-400 ml-1 text-orange-700 font-semibold bg-orange-50/50 py-1.5 pr-2">
+                                    「我們不是要成為桌遊設計師，而是學習體驗的引導者。不完美的遊戲，加上完美的反思引導，就是一堂好課。」
+                                </p>
+                            </div>
+
+                        </div>
+                    </details>
+                </div>
+
+                <!-- 12:00 課程結束 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-[5.5px] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-300 ring-4 ring-white"></span>
+                    <div class="flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200/60 w-fit">
+                            <i class="fa-regular fa-clock mr-1.5 text-slate-400"></i> 12:00
+                        </span>
+                        <h3 class="text-sm font-semibold text-slate-500">上午課程圓滿結束</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁尾 Footer -->
+    <footer class="bg-white text-slate-400 py-12 text-center border-t border-slate-200">
+        <div class="max-w-md mx-auto px-4 flex flex-col items-center gap-5">
+            <!-- 講師專業連結 -->
+            <a href="https://www.facebook.com/happyliyuchilltiger/" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="group inline-flex items-center gap-2.5 text-slate-600 hover:text-orange-700 bg-slate-50 hover:bg-orange-50 px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold transition-all shadow-sm">
+                <i class="fa-brands fa-facebook text-base text-[#1877F2]"></i>
+                <span>快樂鯉魚秋老虎</span>
+            </a>
+            
+            <!-- 版權與免責宣告 -->
+            <p class="text-[10px] text-slate-400 font-mono tracking-wider uppercase">
+                Copyright © Liyuchiutiger Gongminshen
+            </p>
+        </div>
+    </footer>
+
+    <!-- 吉祥物 LiyuChillGuy 懸浮容器 -->
+    <div id="mascot-container" class="fixed bottom-6 left-6 z-50 select-none touch-none" style="width: 90px; height: 90px;">
+        <div class="relative group w-full h-full">
+            <!-- 移動與操作提示標籤 -->
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] px-2 py-1 rounded shadow-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                可任意拖曳移動我
+            </div>
+            <!-- 吉祥物圖像 -->
+            <img src="image/LiyuChillGuy.svg" 
+                 alt="LiyuChillGuy" 
+                 id="mascot-img"
+                 class="mascot-interactive w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.1)]"
+                 draggable="false" />
+        </div>
+    </div>
+
+    <!-- 腳本處理：細部 UI 互動與吉祥物拖曳 -->
+    <script>
+        // --- 1. 一鍵摺疊與展開大綱功能 ---
+        const toggleAllBtn = document.getElementById('toggle-all-btn');
+        const allDetails = document.querySelectorAll('.course-details');
+        
+        toggleAllBtn.addEventListener('click', () => {
+            const anyOpen = Array.from(allDetails).some(detail => detail.open);
+            
+            allDetails.forEach(detail => {
+                detail.open = !anyOpen;
+            });
+
+            if (anyOpen) {
+                toggleAllBtn.innerHTML = '<i class="fa-solid fa-expand"></i><span>全部展開</span>';
+            } else {
+                toggleAllBtn.innerHTML = '<i class="fa-solid fa-minimize"></i><span>全部收合</span>';
+            }
+        });
+
+        allDetails.forEach(detail => {
+            detail.addEventListener('toggle', () => {
+                const anyOpen = Array.from(allDetails).some(d => d.open);
+                if (anyOpen) {
+                    toggleAllBtn.innerHTML = '<i class="fa-solid fa-minimize"></i><span>全部收合</span>';
+                } else {
+                    toggleAllBtn.innerHTML = '<i class="fa-solid fa-expand"></i><span>全部展開</span>';
+                }
+            });
+        });
+
+
+        // --- 2. 吉祥物 LiyuChillGuy 拖曳功能實作 ---
+        const mascot = document.getElementById('mascot-container');
+        let isDragging = false;
+        let startX, startY;
+        let initialX, initialY;
+
+        mascot.addEventListener('mousedown', dragStart);
+        document.addEventListener('mousemove', drag);
+        document.addEventListener('mouseup', dragEnd);
+
+        mascot.addEventListener('touchstart', dragStart, { passive: true });
+        document.addEventListener('touchmove', drag, { passive: false });
+        document.addEventListener('touchend', dragEnd);
+
+        function dragStart(e) {
+            if (e.type === 'touchstart') {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            } else {
+                startX = e.clientX;
+                startY = e.clientY;
+            }
+
+            const rect = mascot.getBoundingClientRect();
+            initialX = rect.left;
+            initialY = rect.top;
+
+            mascot.style.bottom = 'auto';
+            mascot.style.right = 'auto';
+            mascot.style.left = `${initialX}px`;
+            mascot.style.top = `${initialY}px`;
+
+            isDragging = true;
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+
+            if (e.type === 'touchmove') {
+                e.preventDefault();
+            }
+
+            let currentX, currentY;
+            if (e.type === 'touchmove') {
+                currentX = e.touches[0].clientX;
+                currentY = e.touches[0].clientY;
+            } else {
+                currentX = e.clientX;
+                currentY = e.clientY;
+            }
+
+            const dx = currentX - startX;
+            const dy = currentY - startY;
+
+            let nextX = initialX + dx;
+            let nextY = initialY + dy;
+
+            const width = mascot.offsetWidth;
+            const height = mascot.offsetHeight;
+            const maxX = window.innerWidth - width;
+            const maxY = window.innerHeight - height;
+
+            nextX = Math.max(0, Math.min(nextX, maxX));
+            nextY = Math.max(0, Math.min(nextY, maxY));
+
+            mascot.style.left = `${nextX}px`;
+            mascot.style.top = `${nextY}px`;
+        }
+
+        function dragEnd() {
+            isDragging = false;
+        }
+    </script>
+</body>
+</html>
